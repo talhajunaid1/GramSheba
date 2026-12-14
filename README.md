@@ -1,3 +1,14 @@
+
+# GramSheba
+
+## 🚀 Live Website
+
+[Click Here to Visit GramSheba](https://gramsheba-6gfx.onrender.com)
+
+## 💻 Source Code
+
+This repository contains the complete source code of the GramSheba project.
+
 # GramSheba — Union Parishad Digital Services
 
 GramSheba is a bilingual (Bangla / English) web application and Windows desktop app for Bangladesh Union Parishads. Citizens can apply for certificates, track every step, verify certificates by QR code, view and pay holding tax (sandbox), report local problems and read notices. Officials work through role-based dashboards with deadlines, reminders and escalation.
