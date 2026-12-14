@@ -1,0 +1,97 @@
+{
+  "name": "gramsheba",
+  "productName": "GramSheba",
+  "version": "3.0.0",
+  "description": "GramSheba — Union Parishad digital services for Bangladesh (web + Windows desktop)",
+  "main": "electron/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "GramSheba project team"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "db:init": "node server/scripts/init-db.js",
+    "db:reset": "node server/scripts/init-db.js --reset",
+    "test": "node --test tests/api.test.js",
+    "electron": "electron .",
+    "dist:win": "vite build && electron-builder --win nsis --x64",
+    "dist:win:portable": "vite build && electron-builder --win portable --x64",
+    "dist:dir": "vite build && electron-builder --win dir --x64"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.6",
+    "qrcode": "^1.5.4",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "resedit": "^2.0.3",
+    "vite": "^8.4.2"
+  },
+  "build": {
+    "appId": "bd.gramsheba.desktop",
+    "productName": "GramSheba",
+    "copyright": "GramSheba project",
+    "directories": {
+      "output": "dist-electron",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "server/**",
+      "shared/**",
+      "client/dist/**",
+      "build/icon.*",
+      "package.json",
+      "!server/**/*.test.js",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GramSheba",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "GramSheba-Portable-${version}.exe"
+    },
+    "afterPack": "scripts/after-pack.js"
+  }
+}

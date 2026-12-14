@@ -1,0 +1,1 @@
+import{J as e,R as t}from"./index-D64j04R6.js";var n=e();function r({icon:e,title:r,subtitle:i,children:a}){return(0,n.jsx)(`section`,{className:`public-hero`,children:(0,n.jsxs)(`div`,{className:`wrap`,children:[(0,n.jsxs)(`h1`,{children:[e&&(0,n.jsx)(`span`,{className:`page-icon`,children:(0,n.jsx)(t,{name:e,size:22})}),r]}),i&&(0,n.jsx)(`p`,{children:i}),a]})})}export{r as t};

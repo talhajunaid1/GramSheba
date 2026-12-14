@@ -1,0 +1,1 @@
+var e=typeof window<`u`?window.gramsheba:void 0,t=!!e;async function n(){return e?e.print():(window.print(),{ok:!0})}async function r(t){return e?e.savePdf(t):(window.print(),{ok:!0,viaPrintDialog:!0})}var i=()=>e?e.openDataFolder():Promise.resolve({ok:!1});export{r as i,i as n,n as r,t};

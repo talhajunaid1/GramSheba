@@ -1,0 +1,113 @@
+{
+  "services": [
+    {
+      "key": "birth",
+      "en": "Birth Certificate",
+      "bn": "জন্ম সনদ",
+      "icon": "baby",
+      "desc_en": "Certificate of birth for a child born in the Union.",
+      "desc_bn": "ইউনিয়নে জন্মগ্রহণকারী শিশুর জন্ম সনদ।",
+      "docs_en": "Hospital / EPI birth record, parents' NID copies",
+      "docs_bn": "হাসপাতাল / ইপিআই জন্ম রেকর্ড, পিতা-মাতার এনআইডি কপি",
+      "fields": [
+        { "key": "child_name", "en": "Child's name (English)", "bn": "শিশুর নাম (ইংরেজি)", "type": "text", "required": true },
+        { "key": "child_name_bn", "en": "Child's name (Bangla)", "bn": "শিশুর নাম (বাংলা)", "type": "text", "required": true },
+        { "key": "dob", "en": "Date of birth", "bn": "জন্ম তারিখ", "type": "date", "required": true, "past": true },
+        { "key": "gender", "en": "Gender", "bn": "লিঙ্গ", "type": "select", "required": true, "options": [["male", "Male", "পুরুষ"], ["female", "Female", "নারী"], ["other", "Other", "অন্যান্য"]] },
+        { "key": "birth_place", "en": "Place of birth", "bn": "জন্মস্থান", "type": "text", "required": true },
+        { "key": "father_name", "en": "Father's name", "bn": "পিতার নাম", "type": "text", "required": true },
+        { "key": "father_nid", "en": "Father's NID", "bn": "পিতার এনআইডি", "type": "nid", "required": false },
+        { "key": "mother_name", "en": "Mother's name", "bn": "মাতার নাম", "type": "text", "required": true },
+        { "key": "mother_nid", "en": "Mother's NID", "bn": "মাতার এনআইডি", "type": "nid", "required": false }
+      ]
+    },
+    {
+      "key": "death",
+      "en": "Death Certificate",
+      "bn": "মৃত্যু সনদ",
+      "icon": "scroll",
+      "desc_en": "Certificate of death of a resident of the Union.",
+      "desc_bn": "ইউনিয়নের বাসিন্দার মৃত্যু সনদ।",
+      "docs_en": "Death proof (hospital / doctor / graveyard record), deceased's NID",
+      "docs_bn": "মৃত্যুর প্রমাণ (হাসপাতাল / চিকিৎসক / কবরস্থান রেকর্ড), মৃত ব্যক্তির এনআইডি",
+      "fields": [
+        { "key": "deceased_name", "en": "Deceased person's name", "bn": "মৃত ব্যক্তির নাম", "type": "text", "required": true },
+        { "key": "deceased_nid", "en": "Deceased person's NID", "bn": "মৃত ব্যক্তির এনআইডি", "type": "nid", "required": false },
+        { "key": "date_of_death", "en": "Date of death", "bn": "মৃত্যুর তারিখ", "type": "date", "required": true, "past": true },
+        { "key": "place_of_death", "en": "Place of death", "bn": "মৃত্যুর স্থান", "type": "text", "required": true },
+        { "key": "father_or_spouse", "en": "Father's / spouse's name", "bn": "পিতা / স্বামী / স্ত্রীর নাম", "type": "text", "required": true },
+        { "key": "relation", "en": "Applicant's relation to deceased", "bn": "মৃত ব্যক্তির সাথে আবেদনকারীর সম্পর্ক", "type": "text", "required": true }
+      ]
+    },
+    {
+      "key": "character",
+      "en": "Character Certificate",
+      "bn": "চারিত্রিক সনদ",
+      "icon": "shield",
+      "desc_en": "Certificate of good character for jobs, admission or visas.",
+      "desc_bn": "চাকরি, ভর্তি বা ভিসার জন্য চারিত্রিক সনদ।",
+      "docs_en": "Applicant's NID copy, recent photograph",
+      "docs_bn": "আবেদনকারীর এনআইডি কপি, সাম্প্রতিক ছবি",
+      "fields": [
+        { "key": "purpose", "en": "Purpose", "bn": "উদ্দেশ্য", "type": "select", "required": true, "options": [["job", "Job application", "চাকরির আবেদন"], ["education", "Education / admission", "শিক্ষা / ভর্তি"], ["passport", "Passport / visa", "পাসপোর্ট / ভিসা"], ["other", "Other", "অন্যান্য"]] },
+        { "key": "years_resident", "en": "Years living in this Union", "bn": "এই ইউনিয়নে বসবাসের বছর", "type": "number", "required": true, "min": 0, "max": 120 },
+        { "key": "father_name", "en": "Father's name", "bn": "পিতার নাম", "type": "text", "required": true },
+        { "key": "note", "en": "Additional information", "bn": "অতিরিক্ত তথ্য", "type": "textarea", "required": false }
+      ]
+    },
+    {
+      "key": "relationship",
+      "en": "Relationship Certificate",
+      "bn": "সম্পর্ক সনদ",
+      "icon": "users",
+      "desc_en": "Certificate confirming a family relationship between two persons.",
+      "desc_bn": "দুই ব্যক্তির পারিবারিক সম্পর্ক নিশ্চিতকরণ সনদ।",
+      "docs_en": "NID / birth certificate of both persons",
+      "docs_bn": "উভয় ব্যক্তির এনআইডি / জন্ম সনদ",
+      "fields": [
+        { "key": "related_name", "en": "Related person's name", "bn": "সম্পর্কিত ব্যক্তির নাম", "type": "text", "required": true },
+        { "key": "related_nid", "en": "Related person's NID", "bn": "সম্পর্কিত ব্যক্তির এনআইডি", "type": "nid", "required": false },
+        { "key": "relation", "en": "Relationship", "bn": "সম্পর্ক", "type": "select", "required": true, "options": [["father", "Father", "পিতা"], ["mother", "Mother", "মাতা"], ["son", "Son", "পুত্র"], ["daughter", "Daughter", "কন্যা"], ["spouse", "Spouse", "স্বামী / স্ত্রী"], ["sibling", "Brother / sister", "ভাই / বোন"], ["other", "Other", "অন্যান্য"]] },
+        { "key": "purpose", "en": "Purpose", "bn": "উদ্দেশ্য", "type": "text", "required": true }
+      ]
+    }
+  ],
+  "problem_categories": [
+    ["road", "Roads & transport", "রাস্তাঘাট ও যোগাযোগ"],
+    ["drainage", "Drainage & waterlogging", "ড্রেনেজ ও জলাবদ্ধতা"],
+    ["water", "Drinking water / tube-well", "খাবার পানি / নলকূপ"],
+    ["electricity", "Electricity & street lights", "বিদ্যুৎ ও সড়কবাতি"],
+    ["bridge", "Bridge / culvert", "ব্রিজ / কালভার্ট"],
+    ["health", "Health & sanitation", "স্বাস্থ্য ও স্যানিটেশন"],
+    ["education", "Education", "শিক্ষা"],
+    ["agriculture", "Agriculture & irrigation", "কৃষি ও সেচ"],
+    ["waste", "Waste management", "বর্জ্য ব্যবস্থাপনা"],
+    ["other", "Other", "অন্যান্য"]
+  ],
+  "application_statuses": [
+    ["draft", "Draft", "খসড়া"],
+    ["submitted", "Submitted", "জমা দেওয়া হয়েছে"],
+    ["pending_verification", "Pending Verification", "যাচাইয়ের অপেক্ষায়"],
+    ["under_review", "Under Review", "পর্যালোচনাধীন"],
+    ["verified", "Verified", "যাচাইকৃত"],
+    ["awaiting_chairman", "Waiting for Chairman Approval", "চেয়ারম্যানের অনুমোদনের অপেক্ষায়"],
+    ["approved", "Approved", "অনুমোদিত"],
+    ["rejected", "Rejected", "প্রত্যাখ্যাত"],
+    ["returned", "Returned for Correction", "সংশোধনের জন্য ফেরত"],
+    ["completed", "Completed", "সম্পন্ন"]
+  ],
+  "problem_statuses": [
+    ["submitted", "Reported", "রিপোর্ট করা হয়েছে"],
+    ["acknowledged", "Acknowledged", "গৃহীত"],
+    ["in_progress", "Work in progress", "কাজ চলছে"],
+    ["resolved", "Resolved", "সমাধান হয়েছে"],
+    ["rejected", "Not actionable", "গ্রহণযোগ্য নয়"]
+  ],
+  "roles": [
+    ["citizen", "Citizen", "নাগরিক"],
+    ["operator", "Data Entry Operator", "ডাটা এন্ট্রি অপারেটর"],
+    ["secretary", "UP Secretary", "ইউপি সচিব"],
+    ["chairman", "UP Chairman", "ইউপি চেয়ারম্যান"],
+    ["admin", "System Administrator", "সিস্টেম অ্যাডমিনিস্ট্রেটর"]
+  ]
+}
